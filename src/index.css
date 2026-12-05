@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #054182;
+  --color-page: #fcfcfc;
+  --color-ink: #161616;
+  --color-ink-alt: #1b1818;
+  --color-ink-success: #1a1717;
+  --color-label: #101928;
+  --color-muted: #6b6b6b;
+  --color-muted-alt: #777777;
+  --color-brown: #645d5d;
+  --color-brown-soft: #a29999;
+  --color-placeholder: #b9b9b9;
+  --color-line: #e4e7ec;
+  --color-field: #d0d5dd;
+  --color-select-field: #e5e7eb;
+  --color-step: #98a2b3;
+  --color-required: #ff383c;
+  --color-otp-digit: #161616;
+  --color-otp-box: #e8eaed;
+  --color-otp-caret: #9a9da2;
+  --color-upload-bg: #fafbfc;
+  --color-upload-line: #333333;
+  --color-upload-icon-bg: #f7f9fa;
+  --color-upload-icon-line: #edeeef;
+  --color-upload-title: #2b2c2e;
+  --color-upload-hint: #6b6e72;
+  --color-upload-action: #ff4c00;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-viet: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-poppins: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-label);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+}
