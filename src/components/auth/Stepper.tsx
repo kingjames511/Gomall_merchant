@@ -16,7 +16,7 @@ interface StepperProps {
  */
 export function Stepper({ steps, current }: StepperProps) {
   return (
-    <div className="flex w-[686px] max-w-full items-center gap-[4px]">
+    <div className="flex w-171.5 max-w-full items-center gap-1">
       {steps.map((step, index) => {
         const n = index + 1;
         const isLast = index === steps.length - 1;
@@ -34,14 +34,14 @@ export function Stepper({ steps, current }: StepperProps) {
 
         return (
           <Fragment key={step.label}>
-            <div className="flex shrink-0 items-center gap-[10px]">
+            <div className="flex shrink-0 items-center gap-2.5">
               <span className="relative grid size-6 shrink-0 place-items-center">
                 <img
                   src={circleSrc}
                   alt=""
                   className={
                     outline
-                      ? "absolute -inset-[1px] size-[26px]"
+                      ? "absolute -inset-px size-6.5"
                       : "absolute inset-0 size-6"
                   }
                 />
@@ -67,7 +67,7 @@ export function Stepper({ steps, current }: StepperProps) {
                     : "/assets/step-line-inactive.svg"
                 }
                 alt=""
-                className="h-px w-[70px] shrink-0"
+                className="h-px w-17.5 shrink-0"
               />
             )}
           </Fragment>

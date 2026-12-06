@@ -65,10 +65,10 @@ export function NewPasswordPage() {
       <AuthCard>
         <form
           onSubmit={onSubmit}
-          className="flex w-[454px] max-w-full flex-col items-start gap-[35px]"
+          className="flex w-113.5 max-w-full flex-col items-start gap-8.75"
           noValidate
         >
-          <div className="flex w-full flex-col items-center gap-[35px]">
+          <div className="flex w-full flex-col items-center gap-8.75">
             <HeadingBlock
               heading="Create New Password"
               sub="Enter your details to create a new password"
@@ -76,7 +76,7 @@ export function NewPasswordPage() {
               subSize={14}
             />
 
-            <div className="flex w-full flex-col items-center gap-[24px]">
+            <div className="flex w-full flex-col items-center gap-6">
               <PasswordField
                 id="newPassword"
                 label="New Password"
@@ -102,7 +102,7 @@ export function NewPasswordPage() {
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-center gap-[24px]">
+          <div className="flex w-full flex-col items-center gap-6">
             <PrimaryButton type="submit" loading={loading}>
               Create Password
             </PrimaryButton>

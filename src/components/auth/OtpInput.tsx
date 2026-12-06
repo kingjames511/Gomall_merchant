@@ -49,15 +49,15 @@ export function OtpInput({ value, onChange, error, disabled }: OtpInputProps) {
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-[24px]">
-      <div className="flex items-center gap-[16px]">
+    <div className="flex w-full flex-col items-center gap-6">
+      <div className="flex items-center gap-4">
         {Array.from({ length: OTP_LENGTH }, (_, index) => {
           const char = value[index] ?? "";
           const active = focus === index && !disabled;
           return (
             <div
               key={index}
-              className={`relative size-[70px] shrink-0 overflow-hidden rounded-[15px] border bg-white ${
+              className={`relative size-17.5 shrink-0 overflow-hidden rounded-[15px] border bg-white ${
                 error
                   ? "border-required"
                   : active
@@ -80,14 +80,14 @@ export function OtpInput({ value, onChange, error, disabled }: OtpInputProps) {
                 onPaste={handlePaste}
                 onFocus={() => setFocus(index)}
                 onBlur={() => setFocus((prev) => (prev === index ? -1 : prev))}
-                className="absolute inset-0 size-full bg-transparent text-center font-viet text-[38px] leading-none font-bold tracking-[0.5px] text-ink caret-transparent outline-none disabled:opacity-70"
+                className="absolute inset-0 size-full bg-transparent text-center font-lato text-[38px] leading-none font-bold tracking-[0.5px] text-ink caret-transparent outline-none disabled:opacity-70"
                 style={{ paddingTop: 7 }}
               />
               {active && !char && (
                 <img
                   src="/assets/otp-caret.svg"
                   alt=""
-                  className="pointer-events-none absolute top-1/2 left-1/2 h-[29px] w-[1px] -translate-x-1/2 -translate-y-1/2"
+                  className="pointer-events-none absolute top-1/2 left-1/2 h-7.25 w-px -translate-x-1/2 -translate-y-1/2"
                 />
               )}
             </div>

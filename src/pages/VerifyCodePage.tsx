@@ -122,78 +122,78 @@ export function VerifyCodePage({ mode }: { mode: "reset" | "signup" }) {
           "GoMalL gives us everything we need to showcase our products, manage our store, and connect with customers. It has made selling online much simpler for our business.",
       }}
     >
-      <AuthCard className="gap-[24px] px-[32px] pt-0 pb-[32px]">
+      <AuthCard className="gap-6 px-8 pt-0 pb-8">
         <img
           src="/assets/divider-otp.svg"
           alt=""
-          className="absolute left-1/2 top-0 h-[1px] w-[696px] max-w-none -translate-x-1/2"
+          className="absolute left-1/2 top-0 h-px w-174 max-w-none -translate-x-1/2"
         />
         <form
           onSubmit={onSubmit}
-          className="flex w-[454px] max-w-full flex-col items-center gap-[35px]"
+          className="flex w-113.5 max-w-full flex-col items-center gap-8.75"
           noValidate
         >
-            <div className="flex w-full flex-col items-center gap-[35px]">
-              <HeadingBlock
-                heading="Check your Email"
-                sub={`We’ve sent a code to ${email}`}
-                tone="ink-alt"
-                subSize={16}
-                subWidth={376}
+          <div className="flex w-full flex-col items-center gap-6">
+            <HeadingBlock
+              heading="Check your Email"
+              sub={`We’ve sent a code to ${email}`}
+              tone="ink-alt"
+              subSize={16}
+              subWidth={376}
+            />
+
+            <div className="flex w-full flex-col items-center gap-6">
+              <OtpInput
+                value={otp}
+                onChange={(value) => {
+                  setOtp(value);
+                  setErrors({});
+                }}
+                error={errors.otp}
+                disabled={loading}
               />
 
-              <div className="flex w-full flex-col items-center gap-[24px]">
-                <OtpInput
-                  value={otp}
-                  onChange={(value) => {
-                    setOtp(value);
-                    setErrors({});
-                  }}
-                  error={errors.otp}
-                  disabled={loading}
-                />
-
-                <div className="flex items-center gap-[8px]">
-                  <button
-                    type="button"
-                    onClick={onResend}
-                    disabled={resendDisabled}
-                    className={`flex items-center gap-[4px] text-primary ${
-                      resendDisabled ? "opacity-50" : "hover:underline"
-                    }`}
-                  >
-                    <img src="/assets/icon-rotate-right.svg" alt="" className="size-5" />
-                    <span className="font-viet text-[14px] leading-6 font-semibold">
-                      Resend confirmation code
-                    </span>
-                  </button>
-                  <span className="font-viet text-[14px] leading-6 text-muted">
-                    {seconds > 0 ? `in ${formatCountdown(seconds)}` : "now"}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onResend}
+                  disabled={resendDisabled}
+                  className={`flex items-center gap-1 text-primary ${
+                    resendDisabled ? "opacity-50" : "hover:underline"
+                  }`}
+                >
+                  <img src="/assets/icon-rotate-right.svg" alt="" className="size-5" />
+                  <span className="font-lato text-[14px] leading-6 font-semibold">
+                    Resend confirmation code
                   </span>
-                </div>
+                </button>
+                <span className="font-viet text-[14px] leading-6 text-muted">
+                  {seconds > 0 ? `in ${formatCountdown(seconds)}` : "now"}
+                </span>
               </div>
             </div>
+          </div>
 
-            <div className="flex w-full flex-col items-center gap-[24px]">
-              <PrimaryButton type="submit" loading={loading}>
-                Continue
-              </PrimaryButton>
-              {formError && (
-                <p
-                  className={`text-[12px] leading-[1.45] ${
-                    resendState === "error" ? "text-required" : "text-brown"
-                  }`}
-                  role="alert"
-                >
-                  {formError}
-                </p>
-              )}
-              <BackLink
-                to={mode === "signup" ? "/signup/business-information" : "/forgot-password"}
-              />
-            </div>
-          </form>
-        </AuthCard>
+          <div className="flex w-full flex-col items-center gap-6">
+            <PrimaryButton type="submit" loading={loading}>
+              Continue
+            </PrimaryButton>
+            {formError && (
+              <p
+                className={`text-[12px] leading-[1.45] ${
+                  resendState === "error" ? "text-required" : "text-brown"
+                }`}
+                role="alert"
+              >
+                {formError}
+              </p>
+            )}
+            <BackLink
+              to={mode === "signup" ? "/signup/business-information" : "/forgot-password"}
+            />
+          </div>
+        </form>
+      </AuthCard>
     </AuthShell>
   );
 }

@@ -50,18 +50,18 @@ export function LoginPage() {
       }}
     >
       <AuthCard>
-        <div className="flex w-[454px] max-w-full flex-col items-center gap-[48px]">
+        <div className="flex w-113.5 max-w-full flex-col items-center gap-12">
           <HeadingBlock
             heading="Welcome Back!"
             sub="Log in to manage your store, products, and orders."
-            emoji
+       
             headingWidth={285}
             emojiLeft={287.25}
             emojiTop={5}
           />
 
-          <form onSubmit={onSubmit} className="flex w-full flex-col gap-[25px]" noValidate>
-            <div className="flex w-full flex-col gap-[16px]">
+          <form onSubmit={onSubmit} className="flex w-full flex-col gap-6" noValidate>
+            <div className="flex w-full flex-col gap-4">
               <Field
                 id="identifier"
                 label="Phone No/Email Address"
@@ -83,7 +83,7 @@ export function LoginPage() {
                   error={errors.password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
-                <div className="absolute top-[94.5px] left-[261px] flex w-[193px] items-center gap-[4px] max-sm:top-auto max-sm:right-0 max-sm:left-auto max-sm:mt-3 max-sm:justify-end">
+                <div className="absolute top-[94.5px] left-65.25 flex w-48.25 items-center gap-1 max-sm:top-auto max-sm:right-0 max-sm:left-auto max-sm:mt-3 max-sm:justify-end">
                   <span className="text-[14px] leading-[1.45] text-brown">
                     Forgot Password?
                   </span>
@@ -97,7 +97,7 @@ export function LoginPage() {
               </div>
             </div>
 
-            <div className="flex w-full flex-col items-center gap-[24px]">
+            <div className="flex w-full flex-col items-center gap-6">
               {signedIn ? (
                 <p
                   className="w-full rounded-[7px] border border-primary/30 bg-primary/5 px-4 py-3 text-center text-[14px] leading-[1.45] text-primary"
@@ -116,7 +116,7 @@ export function LoginPage() {
                   {formError}
                 </p>
               )}
-              <div className="flex w-[342px] max-w-full items-center gap-[4px]">
+              <div className="flex w-85.5 max-w-full items-center gap-1">
                 <p className="text-[14px] leading-[1.45] text-brown">
                   Don&apos;t have a merchant account?
                 </p>

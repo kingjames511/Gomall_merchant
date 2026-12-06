@@ -28,7 +28,7 @@ export function HeadingBlock({
     // Figma tightens the Forgot / OTP / Reset headings to a 6px gap.
     <div
       className={`flex w-full flex-col items-center ${
-        tone === "ink-alt" ? "gap-[6px]" : "gap-[8px]"
+        tone === "ink-alt" ? "gap-1.5" : "gap-2"
       }`}
     >
       <div className="relative flex w-full justify-center">
@@ -49,7 +49,7 @@ export function HeadingBlock({
             <img
               src="/assets/beaming-face.png"
               alt=""
-              className="absolute h-[38px] w-[37px] object-cover"
+              className="absolute h-9.5 w-9.25 object-cover"
               style={{ left: emojiLeft, top: emojiTop }}
             />
           )}
@@ -58,7 +58,7 @@ export function HeadingBlock({
       <p
         className={`text-center text-muted ${
           subSize === 16
-            ? "text-[16px] leading-[1.5] text-muted-alt"
+            ? "text-[16px] leading-normal text-muted-alt"
             : "text-[14px] leading-6"
         }`}
         style={subWidth ? { width: subWidth, maxWidth: "100%" } : undefined}

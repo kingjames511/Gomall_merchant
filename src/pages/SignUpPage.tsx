@@ -66,26 +66,23 @@ export function SignUpPage() {
           "GoMalL has made it easier for us to manage our store, reach more customers, and keep up with our orders. It’s been a great way to grow our business online.",
       }}
     >
-      <div className="flex w-full flex-col items-center gap-[32px]">
+      <div className="flex w-full flex-col items-center gap-6.5">
         <HeadingBlock
-          heading="Welcome to GoMalL"
+          heading="Welcome to Gomail"
           sub="Create your merchant account and start selling your products to customers."
-          emoji
           headingWidth={361}
-          emojiLeft={366.22}
-          emojiTop={2}
           subWidth={516}
         />
 
         <Stepper steps={STEPS} current={1} />
 
-        <AuthCard>
+        <AuthCard >
           <form
             onSubmit={onSubmit}
-            className="flex w-[454px] max-w-full flex-col gap-[25px]"
+            className="flex w-113.5 max-w-full flex-col gap-6.25"
             noValidate
           >
-            <div className="flex flex-col gap-[16px]">
+            <div className="flex flex-col gap-4">
               <Field
                 id="firstName"
                 label="First Name"
@@ -152,9 +149,9 @@ export function SignUpPage() {
               />
             </div>
 
-            <div className="flex w-full flex-col items-center gap-[26px]">
+            <div className="flex w-full flex-col items-center gap-6.5">
               <PrimaryButton type="submit">Continue</PrimaryButton>
-              <div className="flex w-[240px] max-w-full items-center gap-[4px]">
+              <div className="flex w-60 max-w-full items-center gap-1">
                 <p className="text-[14px] leading-[1.45] text-brown">
                   Already have an account?
                 </p>

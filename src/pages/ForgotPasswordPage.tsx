@@ -50,7 +50,7 @@ export function ForgotPasswordPage() {
       }}
     >
       <AuthCard>
-        <div className="flex w-[454px] max-w-full flex-col items-center gap-[45px]">
+        <div className="flex w-113.5 max-w-full flex-col items-center gap-11.25">
           <HeadingBlock
             heading="Forgot Password"
             sub="Enter the email you used to create your account so we can send you a code"
@@ -61,7 +61,7 @@ export function ForgotPasswordPage() {
 
           <form
             onSubmit={onSubmit}
-            className="flex w-full flex-col items-start gap-[25px]"
+            className="flex w-full flex-col items-start gap-6.25"
             noValidate
           >
             <Field
@@ -76,7 +76,7 @@ export function ForgotPasswordPage() {
               onChange={(e) => setEmail(e.target.value)}
               containerClassName="w-full"
             />
-            <div className="flex w-full flex-col items-center gap-[24px]">
+            <div className="flex w-full flex-col items-center gap-6">
               <PrimaryButton type="submit" loading={loading}>
                 Send Code
               </PrimaryButton>

@@ -121,8 +121,8 @@ export function BusinessInformationPage() {
           "GoMalL has made it easier for us to manage our store, reach more customers, and keep up with our orders. It’s been a great way to grow our business online.",
       }}
     >
-      <div className="mx-auto flex w-full max-w-[704px] flex-col items-center gap-[32px]">
-        <div className="w-full max-w-[573px] px-[31px]">
+      <div className="mx-auto flex w-full max-w-176 flex-col items-center gap-8">
+        <div className="w-full max-w-143.25 px-7.75">
           <BackLink to="/signup" size={18} />
         </div>
 
@@ -138,10 +138,10 @@ export function BusinessInformationPage() {
         <AuthCard padding={31}>
           <form
             onSubmit={onSubmit}
-            className="flex w-[509px] max-w-full flex-col gap-[25px]"
+            className="flex w-127.25 max-w-full flex-col gap-6.25"
             noValidate
           >
-            <div className="flex flex-col gap-[25px]">
+            <div className="flex flex-col gap-6.25">
               <Field
                 id="businessName"
                 label="Business Name"
@@ -187,7 +187,7 @@ export function BusinessInformationPage() {
               ))}
             </div>
 
-            <div className="flex w-full flex-col items-center gap-[26px]">
+            <div className="flex w-full flex-col items-center gap-6.5">
               <PrimaryButton type="submit" loading={loading}>
                 Continue
               </PrimaryButton>
@@ -196,7 +196,7 @@ export function BusinessInformationPage() {
                   {formError}
                 </p>
               )}
-              <div className="flex w-[240px] max-w-full items-center gap-[4px]">
+              <div className="flex w-60 max-w-full items-center gap-1">
                 <p className="text-[14px] leading-[1.45] text-brown">
                   Already have an account?
                 </p>

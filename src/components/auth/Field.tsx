@@ -7,6 +7,7 @@ interface FieldProps extends ComponentProps<"input"> {
   /** Figma renders some labels at 16px (long business-info labels). */
   labelSize?: 14 | 16;
   containerClassName?: string;
+  seamless?: boolean;
 }
 
 export function Field({
@@ -15,10 +16,11 @@ export function Field({
   required = false,
   labelSize = 14,
   containerClassName = "",
+  seamless = false,
   ...input
 }: FieldProps) {
   return (
-    <div className={`flex flex-col gap-[8px] ${containerClassName}`}>
+    <div className={`flex flex-col gap-2 ${containerClassName}`}>
       <label className="text-label" htmlFor={input.id}>
         <span
           className={`font-medium leading-[1.45] ${
@@ -31,8 +33,10 @@ export function Field({
       </label>
       <input
         {...input}
-        className={`h-[45px] w-full rounded-[7px] border bg-white py-2 pr-2 pl-4 text-[12px] leading-normal text-label placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/15 ${
-          error ? "border-required" : "border-field"
+        className={`h-11.25 w-full rounded-[7px] py-2 pr-2 pl-4 text-[12px] leading-normal text-label placeholder:text-placeholder focus:border-primary focus:ring-2 focus:ring-primary/15 ${
+          seamless
+            ? "border-0 bg-page"
+            : `border bg-white ${error ? "border-required" : "border-field"}`
         }`}
       />
       {error && (
@@ -64,7 +68,7 @@ export function SelectField({
   id,
 }: SelectFieldProps) {
   return (
-    <div className="flex flex-col gap-[8px]">
+    <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-[16px] leading-[1.45] font-medium text-label">
         {label}
         <span className="text-required">*</span>
@@ -74,7 +78,7 @@ export function SelectField({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`h-[45px] w-full appearance-none rounded-[7px] border bg-white py-2 pr-10 pl-4 text-[12px] leading-normal text-label focus:border-primary focus:ring-2 focus:ring-primary/15 ${
+          className={`h-11.25 w-full appearance-none rounded-[7px] py-2 pr-10 pl-4 text-[12px] leading-normal text-label focus:border-primary focus:ring-2 focus:ring-primary/15 ${
             error ? "border-required" : "border-select-field"
           } ${value ? "text-label" : "text-placeholder"}`}
         >

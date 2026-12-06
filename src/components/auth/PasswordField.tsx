@@ -5,6 +5,7 @@ interface PasswordFieldProps extends Omit<ComponentProps<"input">, "type"> {
   error?: string;
   /** Renders Figma's red required marker; kept off the input so noValidate stays in charge. */
   required?: boolean;
+  seamless?: boolean;
 }
 
 export function PasswordField({
@@ -12,19 +13,22 @@ export function PasswordField({
   error,
   id,
   required = false,
+  seamless = false,
   ...input
 }: PasswordFieldProps) {
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className="flex flex-col gap-[8px]">
+    <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-[14px] leading-[1.45] font-medium text-label">
         {label}
         {required && <span className="text-[14px] leading-[1.45] text-required">*</span>}
       </label>
       <div
-        className={`flex h-[45px] items-center rounded-[7px] border bg-white py-2 pr-2 pl-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 ${
-          error ? "border-required" : "border-field"
+        className={`flex h-11.25 items-center rounded-[7px] py-2 pr-2 pl-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 ${
+          seamless
+            ? "border-0 bg-page"
+            : `border bg-white ${error ? "border-required" : "border-field"}`
         }`}
       >
         <input

@@ -37,18 +37,18 @@ function TestimonialCard({
 }) {
   return (
     <figure
-      className="flex flex-col items-center gap-[32px] rounded-[24px] p-[32px] shadow-[0px_20px_24px_0px_rgba(0,0,0,0.1),0px_8px_8px_0px_rgba(0,0,0,0.04)]"
+      className="flex flex-col items-center gap-8 rounded-3xl p-8 shadow-[0px_20px_24px_0px_rgba(0,0,0,0.1),0px_8px_8px_0px_rgba(0,0,0,0.04)]"
       style={{ backgroundColor: `rgba(62, 56, 56, ${wash})` }}
     >
-      <div className="flex flex-col items-center gap-[32px]">
+      <div className="flex flex-col items-center gap-8">
         <div className="flex size-[48.648px] items-center justify-center rounded-full bg-primary">
           <img src="/assets/icon-message.svg" alt="" className="size-6" />
         </div>
-        <div className="flex flex-col items-center justify-center gap-[24px] text-center">
-          <blockquote className="w-[290.405px] text-[16px] leading-[1.5] text-white/90">
+        <div className="flex flex-col items-center justify-center gap-6 text-center">
+          <blockquote className="w-[290.405px] text-[16px] leading-normal text-white/90">
             {testimonial.quote}
           </blockquote>
-          <figcaption className="flex flex-col items-center gap-[8px] whitespace-nowrap">
+          <figcaption className="flex flex-col items-center gap-2 whitespace-nowrap">
             <p className="text-[14px] font-semibold leading-[1.45] text-white">
               {testimonial.name}
             </p>
@@ -83,9 +83,9 @@ export function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-page lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-page lg:h-screen lg:flex-row lg:overflow-hidden">
       <aside
-        className="relative hidden shrink-0 overflow-hidden lg:block"
+        className="relative hidden shrink-0 overflow-hidden lg:sticky lg:top-0 lg:block lg:h-screen"
         style={{ width: panelWidth }}
       >
         <img
@@ -99,38 +99,42 @@ export function AuthShell({
           aria-hidden
         />
         <div
-          className={`relative flex min-h-screen flex-col justify-between pt-[49px] ${
-            brand ? "pr-[7px] pb-[48px] pl-[60px]" : "px-[60px] pb-[56px]"
+          className={`relative flex min-h-screen flex-col justify-between pt-12.25 ${
+            brand ? "pr-1.75 pb-12 pl-15" : "px-15 pb-14"
           }`}
         >
-          <div className="flex flex-col gap-[56px]">
+          <div className="flex flex-col gap-14">
             <img
               src="/assets/logo-white.png"
               alt="GoMall"
-              className="mt-px ml-[6px] w-[101px] object-contain"
+              className="mt-px ml-1.5 w-25.25 object-contain"
             />
             {brand && (
-              <div className="flex flex-col gap-[16px]">
+              <div className="flex flex-col gap-4">
                 <h1 className="text-[46px] leading-[1.2] font-semibold tracking-[-0.92px] text-white">
                   {brand.heading}
                 </h1>
-                <p className="w-[492px] max-w-full text-[18px] leading-[1.45] text-white/70">
+                <p className="w-123 max-w-full text-[18px] leading-[1.45] text-white/70">
                   {brand.sub}
                 </p>
               </div>
             )}
           </div>
           <div className="w-[354.4px] max-w-full self-center">
-            <TestimonialCard testimonial={testimonial} wash={testimonialWash} />
+            <TestimonialCard
+              testimonial={testimonial}
+              wash={testimonialWash}
+              activeDot={activeDot}
+            />
           </div>
         </div>
       </aside>
 
-      <main className="flex min-h-screen flex-1 flex-col px-6 py-10 lg:px-8">
+      <main className="flex min-h-screen flex-1 flex-col px-6 py-10 lg:h-screen lg:overflow-y-auto lg:px-8 lg:py-10">
         {/* The wordmark is white, so mobile (no photo panel) sits it on a chip. */}
         <div className="mb-8 flex justify-center lg:hidden">
           <span className="rounded-[10px] bg-primary px-4 py-2">
-            <img src="/assets/logo-white.png" alt="GoMall" className="h-[46px] w-auto" />
+            <img src="/assets/logo-white.png" alt="GoMall" className="h-11.5 w-auto" />
           </span>
         </div>
         <div className="mx-auto my-auto w-full">{children}</div>
