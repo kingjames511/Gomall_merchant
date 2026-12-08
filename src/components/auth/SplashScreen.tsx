@@ -11,7 +11,7 @@ export function SplashScreen({ onFinished }: SplashScreenProps) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const settleTimer = window.setTimeout(
       () => setIsLeaving(true),
-      reduceMotion ? 500 : 1800,
+      reduceMotion ? 500 : 4000,
     );
 
     return () => window.clearTimeout(settleTimer);

@@ -32,7 +32,51 @@ export function clearTokens() {
   localStorage.removeItem(REFRESH_KEY);
 }
 
+const MOCK_API = import.meta.env.DEV && import.meta.env.VITE_MOCK_API === "true";
+
+function wait(ms: number) {
+  return new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+}
+
+function mockReply<T>(path: string, body: unknown): T {
+  if (JSON.stringify(body).toLowerCase().includes("fail")) {
+    throw new Error("Mock failure requested.");
+  }
+
+  switch (path) {
+    case "/auth/login":
+    case "/auth/verify_user":
+      return {
+        access_token: "mock-access-token",
+        refresh_token: "mock-refresh-token",
+        token_type: "bearer",
+      } as T;
+    case "/auth/create_user":
+      return {
+        action: "created",
+        message: "Account created successfully.",
+      } as T;
+    case "/auth/forgot-password":
+      return { message: "A reset code has been sent." } as T;
+    case "/auth/resend-otp":
+      return { message: "OTP resent.", resends_remaining: 3 } as T;
+    case "/auth/reset-password":
+      return { message: "Password reset successfully." } as T;
+    default:
+      throw new Error("Mock endpoint not found.");
+  }
+}
+
 async function post<T>(path: string, body: unknown, fallback: string): Promise<T> {
+  if (MOCK_API) {
+    await wait(800);
+    try {
+      return mockReply<T>(path, body);
+    } catch (err) {
+      throw err instanceof Error ? err : new Error(fallback);
+    }
+  }
+
   try {
     const { data } = await api.post<T>(path, body);
     return data;
@@ -88,6 +132,20 @@ export function resetPassword(body: { email: string; otp: string; new_password: 
  * Requires the JWT issued by /auth/verify_user.
  */
 export async function applyMerchant(body: { store_name: string; contact: string }) {
+  if (MOCK_API) {
+    await wait(800);
+    if (JSON.stringify(body).toLowerCase().includes("fail")) {
+      throw new Error("Mock failure requested.");
+    }
+
+    return {
+      id: "mock-merchant-id",
+      status: "pending",
+      store_name: body.store_name,
+      contact: body.contact,
+    };
+  }
+
   const token = accessToken();
   try {
     const { data } = await api.post("/merchants/apply", body, {

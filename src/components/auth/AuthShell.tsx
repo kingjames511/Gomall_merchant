@@ -40,19 +40,19 @@ function TestimonialCard({
       className="flex flex-col items-center gap-8 rounded-3xl p-8 shadow-[0px_20px_24px_0px_rgba(0,0,0,0.1),0px_8px_8px_0px_rgba(0,0,0,0.04)]"
       style={{ backgroundColor: `rgba(62, 56, 56, ${wash})` }}
     >
-      <div className="flex flex-col items-center gap-8">
-        <div className="flex size-[48.648px] items-center justify-center rounded-full bg-primary">
+      <div className="flex flex-col items-center gap-5">
+        <div className="flex size-10 items-center justify-center rounded-full bg-primary">
           <img src="/assets/icon-message.svg" alt="" className="size-6" />
         </div>
-        <div className="flex flex-col items-center justify-center gap-6 text-center">
-          <blockquote className="w-[290.405px] text-[16px] leading-normal text-white/90">
+        <div className="flex flex-col items-center justify-center gap-4 text-center">
+          <blockquote className="w-[290.405px] text-[14px] leading-normal text-white/90">
             {testimonial.quote}
           </blockquote>
-          <figcaption className="flex flex-col items-center gap-2 whitespace-nowrap">
-            <p className="text-[14px] font-semibold leading-[1.45] text-white">
+          <figcaption className="flex flex-col items-center gap-1 whitespace-nowrap">
+            <p className="text-[13px] font-semibold leading-[1.45] text-white">
               {testimonial.name}
             </p>
-            <p className="text-[12px] leading-[1.45] text-brown-soft">
+            <p className="text-[11px] leading-[1.45] text-brown-soft">
               {testimonial.role}
             </p>
           </figcaption>
@@ -88,14 +88,19 @@ export function AuthShell({
         className="relative hidden shrink-0 overflow-hidden lg:sticky lg:top-0 lg:block lg:h-screen"
         style={{ width: panelWidth }}
       >
-        <img
-          src="/assets/store-interior.jpg"
-          alt=""
-          className="absolute inset-0 size-full object-cover"
+        <video
+          src="/assets/shop-interior-tour.mp4"
+          poster="/assets/store-interior.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden
+          className="absolute inset-0 size-full object-cover object-top"
         />
         <div
           className="absolute inset-0"
-          style={{ backgroundColor: `rgba(0, 0, 0, ${panelOverlay})` }}
+          style={{ backgroundColor: `rgba(5, 65, 130, ${panelOverlay})` }}
           aria-hidden
         />
         <div
@@ -110,11 +115,11 @@ export function AuthShell({
               className="mt-px ml-1.5 w-25.25 object-contain"
             />
             {brand && (
-              <div className="flex flex-col gap-4">
-                <h1 className="text-[46px] leading-[1.2] font-semibold tracking-[-0.92px] text-white">
+              <div className="flex flex-col gap-3">
+                <h1 className="text-[40px] leading-[1.2] font-semibold tracking-[-0.8px] text-white">
                   {brand.heading}
                 </h1>
-                <p className="w-123 max-w-full text-[18px] leading-[1.45] text-white/70">
+                <p className="w-123 max-w-full text-[16px] leading-normal text-white/70">
                   {brand.sub}
                 </p>
               </div>
