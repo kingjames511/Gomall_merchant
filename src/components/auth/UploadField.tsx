@@ -22,16 +22,16 @@ export function UploadField({ label, file, onFile, error, labelSize = 14 }: Uplo
     <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="flex h-5 items-center text-label"
+        className="flex min-h-5 items-center text-label"
         style={{ fontSize: labelSize }}
       >
         <span className="font-medium leading-[1.45]">{label}</span>
-        <span className="text-required">*</span>
+        <span className="ml-1 text-required">*</span>
       </label>
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className={`flex h-37.25 w-full flex-col items-center justify-center rounded-[10px] border border-dashed bg-upload-bg px-4 text-center transition-colors ${
+        className={`flex h-32 sm:h-37.25 w-full flex-col items-center justify-center rounded-[10px] border border-dashed bg-upload-bg px-3 sm:px-4 text-center transition-colors ${
           error ? "border-required" : "border-upload-line hover:border-primary"
         }`}
       >
@@ -40,7 +40,7 @@ export function UploadField({ label, file, onFile, error, labelSize = 14 }: Uplo
             <img src="/assets/icon-document-upload.svg" alt="" className="size-4" />
           </span>
           <span className="flex flex-col gap-1">
-            <span className="font-lato text-[14px] font-medium text-upload-title">
+            <span className="font-lato max-w-40 wrap-break-word text-[14px] font-medium text-upload-title sm:max-w-none">
               {file ? file.name : "Upload Image"}
             </span>
             <span className="font-lato text-[12px] leading-6 font-medium text-upload-hint">

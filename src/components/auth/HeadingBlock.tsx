@@ -37,7 +37,7 @@ export function HeadingBlock({
           style={headingWidth ? { width: headingWidth, maxWidth: "100%" } : undefined}
         >
           <h1
-            className={`text-center text-[36px] font-semibold ${
+            className={`text-center text-[28px] sm:text-[36px] font-semibold ${
               tone === "ink"
                 ? "leading-normal tracking-[0.5px] text-ink"
                 : "leading-[1.2] font-medium tracking-[-1.44px] text-ink-alt"

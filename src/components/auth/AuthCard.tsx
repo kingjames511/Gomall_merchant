@@ -16,7 +16,7 @@ export function AuthCard({ children, padding = 32, seamless = false, className =
           ? "rounded-none border-0 bg-page shadow-none"
           : "rounded-[10px] border border-line bg-white"
       } ${
-        padding === 31 ? "p-7.75" : "p-8"
+        padding === 31 ? "p-4 sm:p-7.75" : "p-4 sm:p-8"
       } ${className}`}
     >
       {children}

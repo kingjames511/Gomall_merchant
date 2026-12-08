@@ -121,8 +121,8 @@ export function BusinessInformationPage() {
           "GoMalL has made it easier for us to manage our store, reach more customers, and keep up with our orders. It’s been a great way to grow our business online.",
       }}
     >
-      <div className="mx-auto flex w-full max-w-176 flex-col items-center gap-8">
-        <div className="w-full max-w-143.25 px-7.75">
+      <div className="mx-auto flex w-full max-w-176 flex-col items-center gap-6 sm:gap-8">
+        <div className="w-full max-w-143.25 sm:px-7.75">
           <BackLink to="/signup" size={18} />
         </div>
 
@@ -138,7 +138,7 @@ export function BusinessInformationPage() {
         <AuthCard padding={31}>
           <form
             onSubmit={onSubmit}
-            className="flex w-127.25 max-w-full flex-col gap-6.25"
+            className="flex w-full max-w-127.25 flex-col gap-6.25"
             noValidate
           >
             <div className="flex flex-col gap-6.25">

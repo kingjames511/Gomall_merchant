@@ -16,7 +16,7 @@ interface StepperProps {
  */
 export function Stepper({ steps, current }: StepperProps) {
   return (
-    <div className="flex w-171.5 max-w-full items-center gap-1">
+    <div className="flex w-171.5 max-w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-start sm:gap-1">
       {steps.map((step, index) => {
         const n = index + 1;
         const isLast = index === steps.length - 1;
@@ -52,7 +52,7 @@ export function Stepper({ steps, current }: StepperProps) {
                 </span>
               </span>
               <span
-                className={`text-[14px] leading-[1.45] font-medium whitespace-nowrap ${labelColor}`}
+                className={`text-[13px] sm:text-[14px] leading-[1.45] font-medium sm:whitespace-nowrap ${labelColor}`}
               >
                 {step.label}
               </span>
@@ -67,7 +67,7 @@ export function Stepper({ steps, current }: StepperProps) {
                     : "/assets/step-line-inactive.svg"
                 }
                 alt=""
-                className="h-px w-17.5 shrink-0"
+                className="hidden h-px w-17.5 shrink-0 sm:block"
               />
             )}
           </Fragment>
