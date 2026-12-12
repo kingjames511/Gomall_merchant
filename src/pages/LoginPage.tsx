@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthShell } from "../components/auth/AuthShell";
 import { AuthCard } from "../components/auth/AuthCard";
 import { HeadingBlock } from "../components/auth/HeadingBlock";
@@ -15,7 +15,7 @@ export function LoginPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
+  const navigate = useNavigate();
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -28,8 +28,7 @@ export function LoginPage() {
     try {
       const tokens = await login({ email: identifier.trim(), password });
       saveTokens(tokens);
-      // No merchant dashboard is in scope for this build, so login ends here.
-      setSignedIn(true);
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "Unable to log in.");
     } finally {
@@ -98,19 +97,9 @@ export function LoginPage() {
             </div>
 
             <div className="flex w-full flex-col items-center gap-6">
-              {signedIn ? (
-                <p
-                  className="w-full rounded-[7px] border border-primary/30 bg-primary/5 px-4 py-3 text-center text-[14px] leading-[1.45] text-primary"
-                  role="status"
-                >
-                  You&apos;re logged in. Your merchant dashboard isn&apos;t part of this
-                  build yet.
-                </p>
-              ) : (
-                <PrimaryButton type="submit" loading={loading}>
-                  Login
-                </PrimaryButton>
-              )}
+              <PrimaryButton type="submit" loading={loading}>
+                Login
+              </PrimaryButton>
               {formError && (
                 <p className="text-[12px] leading-[1.45] text-required" role="alert">
                   {formError}

@@ -65,7 +65,7 @@ export function NewPasswordPage() {
       <AuthCard>
         <form
           onSubmit={onSubmit}
-          className="flex w-113.5 max-w-full flex-col items-start gap-8.75"
+          className="flex w-full flex-col items-start gap-8.75"
           noValidate
         >
           <div className="flex w-full flex-col items-center gap-8.75">
@@ -76,7 +76,7 @@ export function NewPasswordPage() {
               subSize={14}
             />
 
-            <div className="flex w-full flex-col items-center gap-6">
+            <div className="flex w-full flex-col  gap-6">
               <PasswordField
                 id="newPassword"
                 label="New Password"

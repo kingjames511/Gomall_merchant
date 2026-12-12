@@ -8,7 +8,7 @@ interface OtpInputProps {
   disabled?: boolean;
 }
 
-/** Figma renders four 70×70 boxes (rounded 15, 16px apart) with a 38px digit. */
+/** Six compact OTP boxes with a clear digit, with 12px spacing. */
 export function OtpInput({ value, onChange, error, disabled }: OtpInputProps) {
   const inputs = useRef<Array<HTMLInputElement | null>>([]);
   const [focus, setFocus] = useState(-1);
@@ -50,14 +50,14 @@ export function OtpInput({ value, onChange, error, disabled }: OtpInputProps) {
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         {Array.from({ length: OTP_LENGTH }, (_, index) => {
           const char = value[index] ?? "";
           const active = focus === index && !disabled;
           return (
             <div
               key={index}
-              className={`relative size-17.5 shrink-0 overflow-hidden rounded-[15px] border bg-white ${
+              className={`relative size-14 shrink-0 overflow-hidden rounded-xl border bg-white ${
                 error
                   ? "border-required"
                   : active
@@ -80,14 +80,14 @@ export function OtpInput({ value, onChange, error, disabled }: OtpInputProps) {
                 onPaste={handlePaste}
                 onFocus={() => setFocus(index)}
                 onBlur={() => setFocus((prev) => (prev === index ? -1 : prev))}
-                className="absolute inset-0 size-full bg-transparent text-center font-lato text-[38px] leading-none font-bold tracking-[0.5px] text-ink caret-transparent outline-none disabled:opacity-70"
+                className="absolute inset-0 size-full bg-transparent text-center font-lato text-[32px] leading-none font-bold tracking-[0.5px] text-ink caret-transparent outline-none disabled:opacity-70"
                 style={{ paddingTop: 7 }}
               />
               {active && !char && (
                 <img
                   src="/assets/otp-caret.svg"
                   alt=""
-                  className="pointer-events-none absolute top-1/2 left-1/2 h-7.25 w-px -translate-x-1/2 -translate-y-1/2"
+                  className="pointer-events-none absolute top-1/2 left-1/2 h-6.5 w-px -translate-x-1/2 -translate-y-1/2"
                 />
               )}
             </div>
